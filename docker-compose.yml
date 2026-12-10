@@ -1,0 +1,16 @@
+# Développement du frontend dans Docker : Node n'a pas besoin d'être installé sur la machine.
+name: chess-agent-frontend
+
+services:
+  frontend:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "${FRONTEND_PORT:-4200}:4200"
+    volumes:
+      # Le code est monté dans le conteneur : ng serve recompile à chaque modification.
+      # Après un changement de package.json, angular.json ou tsconfig*.json : docker compose up -d --build
+      - ./src:/app/src
+      - ./projects:/app/projects
+    restart: unless-stopped
